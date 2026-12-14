@@ -1,0 +1,134 @@
+name: Canonical daily generation
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'preflight: 設定確認のみ / preview: 生成のみ（公開しない） / publish: 生成して公開'
+        type: choice
+        default: preflight
+        options: [preflight, preview, publish]
+  schedule:
+    # Two slots only, off the hour and away from the Gemini slots (07:13/08:47/10:37/13:23 JST).
+    # The backup costs nothing when the primary already registered today's character.
+    # Worst case is 2 paid attempts/day x ~0.15 USD x 31 days = ~9.3 USD, inside the 10 USD monthly cap.
+    - cron: '41 21 * * *'   # 06:41 JST primary
+    - cron: '29 0 * * *'    # 09:29 JST backup
+permissions:
+  contents: read
+concurrency:
+  group: character-main-writer
+  cancel-in-progress: false
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements-import.txt
+      - run: python -m unittest discover -s scripts/tests -v
+      - run: |
+          python scripts/character_import.py
+          python scripts/character_import.py --source gemini
+  generate:
+    needs: offline-tests
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements-import.txt
+      - name: Decide operation
+        id: gate
+        env:
+          OPERATION: ${{ github.event.inputs.operation }}
+        run: |
+          python - <<'PY'
+          import json, os
+          enabled = json.load(open('config/canonical-automation.json')).get('dailyEnabled') is True
+          event = os.environ['GITHUB_EVENT_NAME']
+          op = os.environ.get('OPERATION') or ''
+          if event == 'schedule':
+              generate = publish = enabled
+          else:
+              generate = op in ('preview', 'publish')
+              publish = op == 'publish'
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'generate={str(generate).lower()}\npublish={str(publish).lower()}\n')
+          print('dailyEnabled:', enabled, 'generate:', generate, 'publish:', publish)
+          PY
+      - name: Check credential
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python -c "import os,sys; ok=bool(os.environ.get('GEMINI_API_KEY','').strip()); print('GEMINI_API_KEY configured:', ok); sys.exit(0 if ok else 1)"
+      - name: Generate one character and validate actual images
+        if: steps.gate.outputs.generate == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_canonical.py
+      - name: Preserve original images and run files
+        if: always() && steps.gate.outputs.generate == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-generation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/canonical-run/
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Import and commit images with canonical registry atomically
+        id: publish
+        if: steps.gate.outputs.generate == 'true' && steps.gate.outputs.publish == 'true'
+        run: |
+          shopt -s nullglob
+          packages=(output/canonical-run/*.zip)
+          if [ "${#packages[@]}" -eq 1 ]; then
+            python scripts/character_import.py --package "${packages[0]}"
+            python scripts/character_import.py --source gemini
+            label=$(python -c "import json; m=json.load(open('output/canonical-run/manifest.json')); print('#%03d %s / %s' % (m['id'], m['nameJa'], m['nameEn']))")
+            git config user.name character-encyclopedia-bot
+            git config user.email actions@users.noreply.github.com
+            git add public/characters public/characters.json public/numbering-audit.json
+            git commit -m "Generate and publish daily character $label"
+            git push origin HEAD:main
+            echo "registered=$label" >> "$GITHUB_OUTPUT"
+          elif [ "${#packages[@]}" -eq 0 ]; then
+            echo 'No new package: today already has a registered character. Verifying existing publication.'
+          else
+            echo 'More than one package; refusing to publish.' >&2
+            exit 1
+          fi
+      - name: Verify exact production bytes
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          python scripts/verify_publication.py --url https://character-encyclopedia.link-link.workers.dev --attempts 30
+          python scripts/verify_publication.py --source gemini --url https://character-encyclopedia.link-link.workers.dev --attempts 30
+      - name: Result
+        if: success()
+        env:
+          REGISTERED: ${{ steps.publish.outputs.registered }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          rows = json.loads(Path('public/characters.json').read_text())
+          last = rows[-1]
+          lines = [
+              'Registered today: ' + (os.environ.get('REGISTERED') or 'none (already registered or preview)'),
+              f"Latest canonical: #{last['id']:03d} {last['nameJa']} / {last['nameEn']} ({last['provenance']})",
+              f"Verified total: {sum(r['verified'] is True for r in rows)}",
+          ]
+          manifest = Path('output/canonical-run/manifest.json')
+          if manifest.exists():
+              m = json.loads(manifest.read_text())
+              lines.append('Automated review: ' + m['review'] + ('' if not m['reviewIssues'] else ' - ' + '; '.join(m['reviewIssues'])))
+          print('\n'.join(lines))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('\n\n'.join(lines) + '\n')
+          PY

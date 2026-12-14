@@ -1,0 +1,11 @@
+{
+  "dailyEnabled": true,
+  "textModel": "gemini-3.8-flash",
+  "imageModel": "gemini-nano-banana-2.1",
+  "monthlyBudgetUsd": 10,
+  "estimatedRunCostUsd": 0.15,
+  "seasonalStyle": {
+    "prompt": "prompts/canonical-style-2026-12.md",
+    "until": "2026-12-31"
+  }
+}

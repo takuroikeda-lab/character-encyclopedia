@@ -80,7 +80,9 @@ def apply(root, package, source='canonical'):
     for key in ('nameJa', 'nameEn', 'concept'):
         if not isinstance(entry.get(key), str) or not entry[key].strip():
             raise ValueError('missing ' + key)
-    if entry.get('verified') is not True or (entry.get('source') != 'gemini' if source == 'gemini' else entry.get('provenance') != 'canonical') or entry.get('status') not in ('MAYBE', 'YES', 'NO'):
+    # Canonical rows use provenance 'canonical' (legacy imports) or 'original-YYYY-MM-DD' (daily registrations).
+    canonical_provenance = entry.get('provenance') == 'canonical' or re.fullmatch(r'original-\d{4}-\d{2}-\d{2}', str(entry.get('provenance', '')))
+    if entry.get('verified') is not True or (entry.get('source') != 'gemini' if source == 'gemini' else not canonical_provenance) or entry.get('status') not in ('MAYBE', 'YES', 'NO'):
         raise ValueError('invalid registry metadata')
     if not isinstance(entry.get('emotionTheme'), list) or not all(isinstance(s, str) for s in entry['emotionTheme']):
         raise ValueError('invalid emotionTheme')
