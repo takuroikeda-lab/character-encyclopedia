@@ -8,13 +8,19 @@ on:
         default: preflight
         options: [preflight, preview, publish]
   schedule:
-    # Two slots only, off the hour and away from the Gemini slots (07:13/08:47/10:37/13:23 JST).
-    # The backup costs nothing when the primary already registered today's character.
-    # Worst case is 2 paid attempts/day x ~0.15 USD x 31 days = ~9.3 USD, inside the 10 USD monthly cap.
-    - cron: '41 21 * * *'   # 06:41 JST primary
-    - cron: '29 0 * * *'    # 09:29 JST backup
+    # GitHub cron is best-effort (often hours late or dropped), so it is only one of several triggers.
+    - cron: '41 21 * * *'   # 06:41 JST
+    - cron: '29 0 * * *'    # 09:29 JST
+  workflow_run:
+    # The Gemini daily workflow reliably completes several times a day; each completion is another chance.
+    # Every trigger is free once today's character exists (checked before any API call).
+    # Paid attempts are capped at 2 per Tokyo day (1 success + at most 1 failed retry, or 2 failures):
+    # worst case 2 x ~0.15 USD x 31 days = ~9.3 USD, inside the 10 USD monthly cap.
+    workflows: ['Gemini daily generation']
+    types: [completed]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: character-main-writer
   cancel-in-progress: false
@@ -55,7 +61,7 @@ jobs:
           enabled = json.load(open('config/canonical-automation.json')).get('dailyEnabled') is True
           event = os.environ['GITHUB_EVENT_NAME']
           op = os.environ.get('OPERATION') or ''
-          if event == 'schedule':
+          if event in ('schedule', 'workflow_run'):
               generate = publish = enabled
           else:
               generate = op in ('preview', 'publish')
@@ -64,13 +70,35 @@ jobs:
               out.write(f'generate={str(generate).lower()}\npublish={str(publish).lower()}\n')
           print('dailyEnabled:', enabled, 'generate:', generate, 'publish:', publish)
           PY
+      - name: Cap paid attempts per Tokyo day
+        id: cap
+        if: steps.gate.outputs.generate == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timedelta, timezone
+          jst = timezone(timedelta(hours=9))
+          today = datetime.now(jst).date()
+          url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/canonical-generate.yml/runs?per_page=50"
+          req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+          runs = json.load(urllib.request.urlopen(req))['workflow_runs']
+          def started(r):
+              return datetime.fromisoformat(r['run_started_at'].replace('Z', '+00:00')).astimezone(jst).date()
+          failed = [r for r in runs if r['id'] != int(os.environ['GITHUB_RUN_ID']) and r.get('conclusion') == 'failure' and started(r) == today]
+          allow = len(failed) < 2
+          print('Failed runs today (JST):', len(failed), '-> paid attempt allowed:', allow)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'allow={str(allow).lower()}\n')
+          PY
       - name: Check credential
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python -c "import os,sys; ok=bool(os.environ.get('GEMINI_API_KEY','').strip()); print('GEMINI_API_KEY configured:', ok); sys.exit(0 if ok else 1)"
       - name: Generate one character and validate actual images
-        if: steps.gate.outputs.generate == 'true'
+        if: steps.gate.outputs.generate == 'true' && steps.cap.outputs.allow == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/generate_canonical.py
@@ -84,7 +112,7 @@ jobs:
           retention-days: 90
       - name: Import and commit images with canonical registry atomically
         id: publish
-        if: steps.gate.outputs.generate == 'true' && steps.gate.outputs.publish == 'true'
+        if: steps.gate.outputs.generate == 'true' && steps.gate.outputs.publish == 'true' && steps.cap.outputs.allow == 'true'
         run: |
           shopt -s nullglob
           packages=(output/canonical-run/*.zip)
