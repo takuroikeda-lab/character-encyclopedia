@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 from PIL import Image
 from character_import import apply, audit, next_id
 from generate_gemini import Gemini, REVIEW_SCHEMA, image_part, review_warnings, text, write_json
+from openai_images import OpenAIImages
 
 STRING_FIELDS = ('slug', 'nameJa', 'nameEn', 'motif', 'concept', 'silhouette', 'asymmetry', 'personality',
                  'weakness', 'routine', 'plush', 'globalHook', 'graphicDirection')
@@ -42,14 +43,36 @@ def brief_for(root, config, day):
     return brief
 
 
-def month_spend(rows, config, day):
+def month_spend(rows, config, day, failed_runs=0):
+    # Registered generations this month plus failed paid attempts reported by the workflow, at the estimated cost.
     month = day[:7]
     count = sum(1 for r in rows if str(r.get('imageSource', '')).startswith(MARKER)
                 and str(r.get('provenance', '')).startswith('original-' + month))
-    return count * float(config['estimatedRunCostUsd'])
+    return (count + failed_runs) * float(config['estimatedRunCostUsd'])
 
 
-def generate(root, out, client, day=None):
+def to_png(data):
+    out = io.BytesIO()
+    with Image.open(io.BytesIO(data)) as im:
+        im.convert('RGB').save(out, 'PNG')
+    return out.getvalue()
+
+
+def make_image(client, openai, config, prompt, refs, aspect, used):
+    if openai is not None:
+        try:
+            data = openai.image(config['openaiImageModel'], prompt, [to_png(r) for r in refs], aspect, config.get('openaiQuality', 'high'))
+            image_part(data)
+            used.append(config['openaiImageModel'] + ' (' + config.get('openaiQuality', 'high') + ')')
+            return data
+        except Exception as error:
+            print('OpenAI image failed; falling back to Gemini for this image:', error)
+    data = client.image(config['imageModel'], [text(prompt), *[image_part(r) for r in refs]], aspect)
+    used.append(config['imageModel'])
+    return data
+
+
+def generate(root, out, client, day=None, openai=None, failed_runs=0):
     day = day or datetime.now(ZoneInfo('Asia/Tokyo')).date().isoformat()
     date.fromisoformat(day)
     rows, numbering = audit(root)
@@ -57,7 +80,7 @@ def generate(root, out, client, day=None):
     if any(r.get('provenance') == f'original-{day}' for r in rows):
         return None
     config = json.loads((root / 'config/canonical-automation.json').read_text())
-    if month_spend(rows, config, day) + float(config['estimatedRunCostUsd']) > float(config['monthlyBudgetUsd']):
+    if month_spend(rows, config, day, failed_runs) + float(config['estimatedRunCostUsd']) > float(config['monthlyBudgetUsd']):
         raise ValueError('Monthly budget cap reached; no API call made')
     if out.exists():
         raise ValueError('Output directory already exists; preserve it and use a new directory')
@@ -112,20 +135,21 @@ def generate(root, out, client, day=None):
     prompts = {'plan': plan_prompt}
     prompts['a'] = (brief + '\nGenerate image A (normal edition) of the NEW character below: one full-body character, '
                     'clear margins, plain single-color background, portrait, absolutely no lettering or numbers.\n' + identity)
-    a = client.image(config['imageModel'], [text(prompts['a'])], '4:5')
+    used = []
+    a = make_image(client, openai, config, prompts['a'], [], '4:5', used)
     image_part(a)
     (out / 'a-original').write_bytes(a)
     prompts['b'] = (brief + '\nGenerate image B (poster edition) using THIS image A as the identity reference. Preserve the exact '
                     'body, limbs, asymmetry, colors and props. Bold screen-print poster, full body, with only the name '
                     'nameEn and the short English message internationalMessage as legible lettering.\n' + identity)
-    b = client.image(config['imageModel'], [text(prompts['b']), image_part(a)], '4:5')
+    b = make_image(client, openai, config, prompts['b'], [a], '4:5', used)
     image_part(b)
     (out / 'b-original').write_bytes(b)
     prompts['main'] = (brief + f'\nCreate the landscape encyclopedia sheet for #{ident:03d}. Place the supplied A and B unchanged '
                        'in separate panels. The third image is a LAYOUT reference only: copy nothing of its character, text, '
                        f'colors or number. Print the number exactly as #{ident:03d}, and the Japanese settings exactly from the '
                        'metadata below. No invented totals. Correct, unclipped Japanese text.\n' + identity)
-    sheet = client.image(config['imageModel'], [text(prompts['main']), image_part(a), image_part(b), image_part(layout)], '16:9')
+    sheet = make_image(client, openai, config, prompts['main'], [a, b, layout], '16:9', used)
     image_part(sheet)
     (out / 'main-original').write_bytes(sheet)
     for name, data in [('a', a), ('b', b), ('main', sheet)]:
@@ -147,6 +171,9 @@ def generate(root, out, client, day=None):
     for issue in warnings:
         print('Visual review warning (not blocking):', issue)
     entry['verified'] = True
+    entry['imageSource'] = (f'{MARKER}: generated {day} (Asia/Tokyo) by GitHub Actions. Images: A {used[0]}, B {used[1]}, '
+                            f'sheet {used[2]}. Settings and visual review: {config["textModel"]}. '
+                            'Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.')
     write_json(out / 'character.json', entry)
     package = out / f'{ident:03d}-{entry["slug"]}.zip'
     with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -165,7 +192,7 @@ def generate(root, out, client, day=None):
         apply(sandbox, package)
     write_json(out / 'manifest.json', {'dateTokyo': day, 'id': ident, 'slug': entry['slug'], 'nameJa': entry['nameJa'],
                                        'nameEn': entry['nameEn'], 'textModel': config['textModel'],
-                                       'imageModel': config['imageModel'],
+                                       'imageModels': used,
                                        'review': 'automated-warning' if warnings else 'automated-pass',
                                        'reviewIssues': warnings, 'package': package.name, 'sha256': hashes,
                                        'role': plan['role'], 'behavior': plan['behavior'],
@@ -179,7 +206,15 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, default=Path('output/canonical-run'))
     args = parser.parse_args()
     try:
-        package = generate(args.root, args.out, Gemini(os.environ.get('GEMINI_API_KEY')))
+        config = json.loads((args.root / 'config/canonical-automation.json').read_text())
+        openai = None
+        if config.get('imageProvider') == 'openai':
+            if os.environ.get('OPENAI_API_KEY', '').strip():
+                openai = OpenAIImages(os.environ['OPENAI_API_KEY'].strip())
+            else:
+                print('OPENAI_API_KEY not configured; using Gemini images')
+        failed = int(os.environ.get('CANONICAL_FAILED_THIS_MONTH', '0') or 0)
+        package = generate(args.root, args.out, Gemini(os.environ.get('GEMINI_API_KEY')), openai=openai, failed_runs=failed)
         print('Already registered today; no API generation needed' if package is None else 'Validated package: ' + str(package))
     except Exception as error:
         print(str(error), file=sys.stderr)

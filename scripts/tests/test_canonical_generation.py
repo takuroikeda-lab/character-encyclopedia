@@ -40,6 +40,27 @@ class FakeGemini:
         return out.getvalue()
 
 
+class FakeOpenAI:
+    def __init__(self, fail_on=()):
+        self.calls = []
+        self.fail_on = fail_on
+
+    def image(self, model, prompt, refs, aspect, quality='high'):
+        self.calls.append((model, aspect, quality, len(refs)))
+        if len(self.calls) in self.fail_on:
+            raise RuntimeError('simulated OpenAI outage')
+        size = (1536, 1024) if aspect == '16:9' else (1024, 1536)
+        out = io.BytesIO()
+        Image.new('RGB', size, 'purple').save(out, 'PNG')
+        for ref in refs:
+            self.assertPng(ref)
+        return out.getvalue()
+
+    @staticmethod
+    def assertPng(data):
+        assert data[:8] == b'\x89PNG\r\n\x1a\n'
+
+
 class CanonicalGenerationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -125,6 +146,37 @@ class CanonicalGenerationTests(unittest.TestCase):
         self.assertIn('2000年代', brief_for(self.root, config, '2026-12-15'))
         self.assertIn('2000年代', brief_for(self.root, config, '2026-12-31'))
         self.assertNotIn('2000年代', brief_for(self.root, config, '2027-01-01'))
+
+    def test_openai_images_with_gemini_text(self):
+        gemini, openai = FakeGemini(), FakeOpenAI()
+        with patch('sys.stdout', io.StringIO()):
+            package = generate(self.root, self.out, gemini, '2027-01-05', openai=openai)
+        self.assertEqual(gemini.calls, 2)  # plan + review only
+        self.assertEqual([c[1] for c in openai.calls], ['4:5', '4:5', '16:9'])
+        self.assertEqual([c[3] for c in openai.calls], [0, 1, 3])
+        self.assertTrue(all(c[0] == 'gpt-image-2' and c[2] == 'high' for c in openai.calls))
+        entry = json.loads((self.out / 'character.json').read_text())
+        self.assertIn('gpt-image-2 (high)', entry['imageSource'])
+        with Image.open(self.out / 'main.webp') as im:
+            self.assertEqual(im.size, (1536, 1024))
+        apply(self.root, package)
+
+    def test_openai_failure_falls_back_to_gemini_per_image(self):
+        gemini, openai = FakeGemini(), FakeOpenAI(fail_on=(2,))
+        with patch('sys.stdout', io.StringIO()) as output:
+            generate(self.root, self.out, gemini, '2027-01-05', openai=openai)
+        self.assertIn('falling back to Gemini', output.getvalue())
+        self.assertEqual(gemini.calls, 3)
+        manifest = json.loads((self.out / 'manifest.json').read_text())
+        self.assertEqual(manifest['imageModels'], ['gpt-image-2 (high)', 'gemini-nano-banana-2.1', 'gpt-image-2 (high)'])
+
+    def test_failed_runs_count_against_monthly_budget(self):
+        client = FakeGemini()
+        # 25 USD / 0.6 USD: 41 attempts fit, so 41 failed runs leave no room for another paid attempt.
+        with self.assertRaisesRegex(ValueError, 'budget'):
+            generate(self.root, self.out, client, '2027-01-05', failed_runs=41)
+        self.assertEqual(client.calls, 0)
+        generate(self.root, self.out, client, '2027-01-05', failed_runs=40)
 
     def test_existing_output_preserved(self):
         self.out.mkdir(parents=True)
