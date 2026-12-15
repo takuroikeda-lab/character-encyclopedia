@@ -1785,5 +1785,41 @@
       "normal": "/characters/071/a.webp",
       "graphic": "/characters/071/b.webp"
     }
+  },
+  {
+    "id": 72,
+    "slug": "tapemark",
+    "nameJa": "メモリバ",
+    "nameEn": "MEMORIBA",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-16",
+    "motif": "角が擦り切れた工事用の頑丈な金属製コンベックス（巻き尺）と、鋭く伸びる目盛り付きのスチールテープ",
+    "concept": "近づきすぎて傷つけ合わないための「ちょうどいい距離」を測り、地面にこっそり境界線を引く不器用なパーソナルスペース測量士",
+    "emotionTheme": [
+      "間合い",
+      "不器用な配慮",
+      "意地っ張り",
+      "境界線"
+    ],
+    "silhouette": "角ばった四角い分厚いボディから細い手足が生え、背中からジグザグに折れ曲がりながら伸びる黄色いスチールテープの長いしっぽが作る、無骨で幾何学的なシルエット",
+    "asymmetry": "本体の左側面だけに、使い込まれて塗装が剥げた金属製ベルトクリップと自作のギザギザした稲妻の刻印がある。右側面はシンプルな丸い滑り止めラバーのみ。",
+    "personality": "人との距離感にうるさく、群れるのを嫌うぶっきらぼうな一匹狼。几帳面で口数は少ないが、誰かが窮屈そうにしていたり衝突しそうになると放っておけない、隠れた気配り屋。",
+    "weakness": "頭頂部のロック解除ボタンを不意に押されると、伸ばしていたテープが凄まじい勢いで「バチンッ」と巻き戻り、その反動で自分が一回転して転んでしまう。",
+    "routine": "街の広場やスケートスポットを歩き回り、人と人の間や危険な段差の前にスチールテープをピッと引き伸ばし、黄色いチョークで「ここから先は安全」の印を引く。",
+    "comicIdeas": [
+      "スケーターが技を失敗して落ち込んでいる横へツカツカと歩み寄る。→慰める代わりに怪我をしない助走距離をピッと測って地面にチョークで矢印を描く。",
+      "混み合ったベンチで隣の人と肩が触れそうになり険悪な空気が漂う。→無言で自分のテープを50cm引き出して隙間に割り込み、そのまま仁王立ちして空間を死守する。",
+      "雨宿り中の見知らぬ誰かが傘を持たずに困っているのを見かける。→近づかずに離れた場所からテープの先端に小さな折りたたみ傘を引っ掛け、カチカチと伸ばして届ける。"
+    ],
+    "plush": "本体は厚みのある四角いコーデュロイ生地で角を丸め、しっぽのメジャー部分は曲げた状態で形を固定できるワイヤー入りの頑丈なナイロンリボンで再現。左側の金属クリップは厚手のフェルトで表現する。",
+    "globalHook": "DISTANCE / REBEL MEASURE / SAFE SPACE",
+    "graphicDirection": "マスタードイエロー、ダークスレートグレー、インダストリアルティール、オフホワイト、警告オレンジの5色。A（通常版）は太い黒のクリーンな輪郭線と1段のセル影で描かれたボックス型の全身像。鋭角にテープを伸ばしチョークを構えたダイナミックな立ち姿で、背景は無地のライトティール。B（ポスター版）はスレートグレーとマスタードイエローのスクリーンプリント風で、引き伸ばされたジグザグのテープと大胆な英字『MEMORIBA』『KEEP YOUR OWN DISTANCE』が幾何学的に構成されている。",
+    "imageSource": "canonical-daily: generated 2026-12-16 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/072/main.webp",
+      "normal": "/characters/072/a.webp",
+      "graphic": "/characters/072/b.webp"
+    }
   }
 ]
