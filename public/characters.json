@@ -1749,5 +1749,41 @@
       "normal": "/characters/070/a.webp",
       "graphic": "/characters/070/b.webp"
     }
+  },
+  {
+    "id": 71,
+    "slug": "staple-prier",
+    "nameJa": "ハリヌキ",
+    "nameEn": "HARINUKI",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-15",
+    "motif": "事務用の頑丈なステープル・リムーバー（針抜き）と、板バネのしっぽ",
+    "concept": "きつく留められすぎて息が詰まりそうなチラシやZINEから針を器用に抜き、破れそうな表現に余白を取り戻す小さな解放屋。",
+    "emotionTheme": [
+      "解放感",
+      "不器用な気遣い",
+      "余白の回復",
+      "職人気質"
+    ],
+    "silhouette": "尖った4本の金属牙を持つ四角いアゴ、太くて短いくの字の脚、後ろへピンと跳ねた板バネの尾が作る低重心のシャープな台形。",
+    "asymmetry": "左側の指当てラバーだけがすり減って鮮やかな赤い補修テープがぐるぐる巻きにされており、右側は黒い標準グリップのまま。",
+    "personality": "皮肉屋でカチカチと威嚇音を鳴らすのが癖だが、締め付けられて傷んだ紙の端を見ると放っておけない、根はとても繊細な世話焼き。",
+    "weakness": "ヒンジに潤滑油を差されると動きがスムーズになりすぎて、いつもの不機嫌なカチカチ音が鳴らせず照れ隠しができなくなる。",
+    "routine": "街角のDIY掲示板を夜間に巡回し、誰かの手作りポスターを圧迫している無骨な針を隙間なく噛み合わせ、紙を破らず綺麗に引き抜いて風通しをよくする。",
+    "comicIdeas": [
+      "ぎちぎちに重ね留めされた新人バンドのポスターを発見。→牙で丁寧に針を抜いて紙を平らに伸ばし、隣の余白へそっと画鋲ひとつで留め直して去る。",
+      "カッコつけて通行人にカチカチと威嚇の音を鳴らしてみせる。→通りすがりの店主に『いつも滑らかな仕事ありがとな』とオイルを塗られ、抵抗を失って呆然と立ち尽くす。",
+      "雨でふやけた古い張り紙を救出しようと奮闘する。→針を抜いた勢いでバネが跳ね上がり、自分の板バネの尻尾がフェンスの金網に挟まって動けなくなる。"
+    ],
+    "plush": "口先と牙は鈍く光るシルバーの合皮、四角い本体はマットな黒のフリース製。左側には赤いフェルトテープが巻き付けられており、噛み合わせると内部のプラスチックパーツが小気味よいクリック音を立てる仕様。",
+    "globalHook": "DIY FIXER / CROOKED JAWS / STAPLE LIBERATOR",
+    "graphicDirection": "マットブラック、クロームシルバー、チェリーレッド、アクセントのターコイズブルー。Aは牙を半分覗かせ片足を掲示板の木枠に乗せた全身立ち絵。Bは擦れた風合いのレッドとブラックのシルクスクリーン風で、上部に『UNCLAMP YOURSELF』の掠れたタイポグラフィを配置。",
+    "imageSource": "canonical-daily: generated 2026-12-15 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/071/main.webp",
+      "normal": "/characters/071/a.webp",
+      "graphic": "/characters/071/b.webp"
+    }
   }
 ]
