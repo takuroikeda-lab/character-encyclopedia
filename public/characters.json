@@ -1821,5 +1821,41 @@
       "normal": "/characters/072/a.webp",
       "graphic": "/characters/072/b.webp"
     }
+  },
+  {
+    "id": 73,
+    "slug": "square-pillbug",
+    "nameJa": "カクバリ",
+    "nameEn": "SQUARE PILLBUG",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-17",
+    "motif": "丸まることを断固拒否して直角に踏ん張る、ブロック装甲の反骨ダンゴムシ",
+    "concept": "周囲に合わせて丸く収まる世の中に抗い、四角く角を張って生きる不屈のストッパー。危険が迫っても決して丸まらず、斜面で転がり落ちそうな誰かを角張った体でガッチリ受け止める。",
+    "emotionTheme": [
+      "意地っ張り",
+      "踏ん張り",
+      "不屈",
+      "四角い優しさ"
+    ],
+    "silhouette": "サイコロのように角張った直方体の重装甲ボディ、太く短い頑丈な脚、頭部から生える角形の無骨な触角がつくる角型シルエット",
+    "asymmetry": "左側の装甲側面だけに、過去の衝撃を受け止めた痕跡を直した「黄黒ストライプの補強板」がリベット留めされており、右側はプレーンなスレートグレーのまま",
+    "personality": "意地っ張りで石頭。妥協や空気を読むことが大嫌いで常に仏頂面だが、誰かが転がり落ちて傷つきそうになると反射的に自ら下に潜り込む、不器用で熱い義理堅さを持つ。",
+    "weakness": "直角すぎて転がれないため、階段を下りるときは一段ずつドスンと落ちるしかなく、お尻がじんじん痛む。",
+    "routine": "街の急な坂道やスケートパークのボウル底を巡回し、転がり暴走する空き缶やスケートボードを四角い背中で受け止めて安全に輪留めする。",
+    "comicIdeas": [
+      "急な坂道で子どもが手を離したボールが猛スピードで転がり落ちてくる。→カクバリが坂の下に猛然と滑り込み、四角い背中でガチッと角止めしてサムズアップする。",
+      "敵の足音が響き、仲間たちが一斉に綺麗なまん丸の球体になって転がり逃げる。→カクバリだけサイコロ状に四角く踏ん張り「丸くなるのはダサい」と頑固に睨みつける。",
+      "強い突風が吹く急斜面で昼寝を始める。→完璧にフラットな四角いボディのおかげで、1ミリも転がらずにその場でぐうぐう熟睡している。"
+    ],
+    "plush": "自立する高密度ウレタン入りの直方体ぬいぐるみ。左側面の警告ストライプは厚手の刺繍ワッペン仕上げ。決して球体に変形しないブロック構造。",
+    "globalHook": "UNROLLABLE / BLOCKY GRIT / SLOPE STOPPER",
+    "graphicDirection": "マットスレートグレー、アシッドイエロー、インダストリアルティール、ホットオレンジの4色。Aは踏ん張って直角の背中を誇示する全身図（単色ティール背景）。Bは斜面で直角ストッパーとして構える姿に「SQUARE PILLBUG」と「STAND FLAT.」のタイポグラフィを配した2色刷りポスター。",
+    "imageSource": "canonical-daily: generated 2026-12-17 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/073/main.webp",
+      "normal": "/characters/073/a.webp",
+      "graphic": "/characters/073/b.webp"
+    }
   }
 ]
