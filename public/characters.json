@@ -1857,5 +1857,41 @@
       "normal": "/characters/073/a.webp",
       "graphic": "/characters/073/b.webp"
     }
+  },
+  {
+    "id": 74,
+    "slug": "woodpinch",
+    "nameJa": "モクバネ",
+    "nameEn": "WOODPINCH",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-18",
+    "motif": "使い込まれた木製スプリング洗濯バサミと、突風に耐えるキツツキ",
+    "concept": "風が吹き荒れる街角で、誰かの大切な手作りチラシや乾かした服を飛ばされまいと全力で挟み留める、口下手な木製クランプ鳥。",
+    "emotionTheme": [
+      "意地",
+      "ふんばり",
+      "頑固な守り",
+      "乾いたぬくもり"
+    ],
+    "silhouette": "角ばった二又の木製クチバシと、首の後ろに巻かれた大きな金属製トーションスプリング、ピンと張った直線的なクサビ型の胴体。",
+    "asymmetry": "クチバシの左側だけに黒い焼け焦げ跡と補修用の針金巻きがあり、右側は削れた白木に鉛筆の目盛り線が1本引かれている。",
+    "personality": "ぶっきらぼうで小言が多い。風の強い日には威嚇するようにクチバシをカタカタ鳴らすが、吹き飛びそうな紙切れや布を見ると反射的に噛みついて離さない熱い意地っ張り。",
+    "weakness": "一度全力で挟み込むとバネのロックが固まり、尾羽の木片をつまんでもらわないと自力で口を開けなくなってぶら下がり続ける。",
+    "routine": "路地裏の物干しロープや金網フェンスを巡回し、突風でめくれ上がったインディーズの告知ポスターや洗いたてのバンダナの角をカチリと噛んで留めておく。",
+    "comicIdeas": [
+      "突風が吹き荒れ、路上ライブの告知チラシが今にも吹き飛びそうになる。→モクバネが角をガッチリ挟んで空中で凧のようにピンと体を張って耐え抜く。",
+      "雨上がりの洗濯ロープで乾かしているTシャツの端を挟んで風から守ってやる。→風が止んだ後もアゴが外れず、シャツの裾にぶら下がったまま途方に暮れる。",
+      "強風に煽られた仲間を飛ばされまいと、背負い紐を必死で挟んで引き止める。→力みすぎて首のスプリングから「ビヨーン」と間抜けな音が鳴り響き、全員で吹き出す。"
+    ],
+    "plush": "本体は手触りの粗い生成り色のリネン生地で木目の角張りを再現。クチバシは厚手フェルトで内部に針金入り。首回りのスプリングは鈍いブロンズの光沢布で立体成型し、尾羽をつまむと口が少し開くギミック付き。",
+    "globalHook": "RUGGED WOOD / SPRING CLAMP / HOLD FAST",
+    "graphicDirection": "パインウッドベージュ、オキシダイズドブラス、ストームチャコール、ペールミントグリーンの4色構成。Aはチャコール単色背景に45度の角度で踏ん張り、クチバシを噛み合わせてワイヤー脚で立ち向かう全身像。Bはミントグリーンとベージュの2色刷りポスターで、風に煽られる紙片を噛み留める姿と大文字の『HOLD YOUR GROUND』のタイポグラフィ。",
+    "imageSource": "canonical-daily: generated 2026-12-18 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/074/main.webp",
+      "normal": "/characters/074/a.webp",
+      "graphic": "/characters/074/b.webp"
+    }
   }
 ]
