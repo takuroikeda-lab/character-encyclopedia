@@ -1893,5 +1893,41 @@
       "normal": "/characters/074/a.webp",
       "graphic": "/characters/074/b.webp"
     }
+  },
+  {
+    "id": 75,
+    "slug": "oil-swallow",
+    "nameJa": "サシバ",
+    "nameEn": "SASHIBA",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-19",
+    "motif": "真鍮製の細口オイル差し（オイラー）と、油染みをまとった街のツバメ",
+    "concept": "キーキーと悲鳴をあげる街の軋みを見逃さず、真夜中に一滴の油を注いで滑らかにする反骨のサイレント注油屋",
+    "emotionTheme": [
+      "軋みを消す",
+      "油の匂い",
+      "職人気質",
+      "深夜の静けさ"
+    ],
+    "silhouette": "鋭く伸びた極細ノズルのクチバシ、丸っこいドーム型の胴体タンク、切れ込みの深い燕尾のシルエット",
+    "asymmetry": "右の翼だけ機械油の焼き付きで煤けた黒色になっており、左のクチバシ根元にだけ真鍮の注油プッシュレバーが飛び出している",
+    "personality": "油臭さを漂わせるぶっきらぼうな皮肉屋。群れるのを嫌い気取っているが、擦れ合って痛々しい金属音を立てる蝶番や車輪を放っておけない熱い職人魂を持つ",
+    "weakness": "マッチやライターの火花を見ると羽毛が逆立って逃げ出す。雨の日に水たまりを踏むと油が虹色にギラついて隠密行動がバレる",
+    "routine": "夜のスケートスポットや廃工場の重い鉄扉を巡回し、軋むベアリングや錆びたヒンジの隙間に細いクチバシを差し込んで一滴だけ油を差す",
+    "comicIdeas": [
+      "夜中に不気味な悲鳴をあげる廃工場の怪奇現象を突き止める。→ただ蝶番が錆びていただけの鉄扉に一滴注油して無音にし、あっさり解決する。",
+      "スケートボードの車輪がキーキー鳴って苛立つ少年を見かける。→背後から急降下してウィールに油を一滴差して走り去り、少年が滑らかすぎる滑りに驚く。",
+      "格好つけてビルの屋上で風に当たろうとポーズを取る。→風下のカフェのキャンドルに驚いてクチバシから油をポタポタ漏らし、慌てて飛び退く。"
+    ],
+    "plush": "胴体は滑らかな光沢のある真鍮ゴールドの別珍生地、右翼は煤けた黒の起毛フリース、細長いノズルクチバシはフェルト芯入りでへたらない仕様",
+    "globalHook": "BRASS OILER / MIDNIGHT LUBRICANT / SQUEAK SILENCER",
+    "graphicDirection": "ブラスゴールド、オイルブラック、ティールブルー、ラストオレンジ、オフホワイトの5色。Aは細長い真鍮ノズルを構え、片翼を広げて着地した全身ポーズ。Bは工業用ステンシル文字で『SASHIBA / NO MORE SQUEAKS』と刷られたスクリーンプリント風ポスター。",
+    "imageSource": "canonical-daily: generated 2026-12-19 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/075/main.webp",
+      "normal": "/characters/075/a.webp",
+      "graphic": "/characters/075/b.webp"
+    }
   }
 ]
