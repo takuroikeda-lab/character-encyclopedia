@@ -1929,5 +1929,41 @@
       "normal": "/characters/075/a.webp",
       "graphic": "/characters/075/b.webp"
     }
+  },
+  {
+    "id": 76,
+    "slug": "cork-badger",
+    "nameJa": "センヌキ",
+    "nameEn": "SENNUKI",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-20",
+    "motif": "錆びたスパイラル状のコルクスクリュー（ワインオープナー）の尾と、頑固なアナグマ",
+    "concept": "固く閉ざされた本音や詰まった想いを、螺旋のしっぽでねじ開けて風を通す頑固な開封屋",
+    "emotionTheme": [
+      "鬱憤解放",
+      "突破力",
+      "不器用な熱意",
+      "頑固な優しさ"
+    ],
+    "silhouette": "ずんぐりした胴体に鋭いツメ、背中から跳ね上がった巨大なスパイラル螺旋スクリューの尾が突き出る低重心の塊シルエット",
+    "asymmetry": "右耳だけが王冠の栓抜き金具のように四角く欠けており、右側の頬毛にだけ栓のコルク屑が挟まっている",
+    "personality": "ぶっきらぼうで強情張り。馴れ合いは断固拒否するが、胸の内を言えずに息苦しそうに黙りこくっている奴を見ると、放っておけずに強引に風穴を開けにくる不器用な情熱家。",
+    "weakness": "急に感謝されたり素直に抱きつかれたりすると、螺旋の尾が緊張で縮んでカチカチに固まり、後ろ向きに転がってしまう。",
+    "routine": "街の広場や裏路地で、言いたいことを飲み込んで俯いている者を見つけると、スクリュー尾を地面に突き刺して小気味よく「ポンッ」と音を鳴らし、溜め込んだ重い空気を抜いてやる。",
+    "comicIdeas": [
+      "ベンチで悔し涙を我慢して唇を噛むスケーターの横に無言で座る。→背後の木箱にスクリュー尾を突き刺し『ポンッ！』と爆音で抜いて驚かせ、吹き出させた。少年が泣き笑いになると、背を向けてぶっきらぼうに去っていく。",
+      "雨で濡れて固く開かなくなった地下練習場の錆びた重いマンホール。→自慢の螺旋尾を鍵穴にねじ込んで渾身の力で引き抜く。勢い余って自分が真上にスポーンと打ち上げられ、電線に引っかかって仏頂面でぶら下がる。",
+      "通りすがりの子どもに『しっぽかっこいい！』と無邪気に抱きつかれる。→パニックを起こして尾のスパイラルがギュルギュルと限界まで圧縮。そのままバネのように跳ねて裏路地のゴミ箱へ頭から突っ込む。"
+    ],
+    "plush": "硬めのキャンバス地で作られた頑固なアナグマボディに、尾の部分はメタリックグレーの芯入りツイストコードで螺旋を忠実に再現。右耳の角型スリットがアクセント。",
+    "globalHook": "CORKSCREW TAIL / STREET BADGER / UNBLOCK SPIRIT",
+    "graphicDirection": "ベースカラーはスレートグレー、フォレストグリーン、ブラスゴールド、バーントオレンジの4色。A（通常版）はスクリュー尾を力強く地面に打ち込み、不敵な表情で斜めを睨む全身図（単色ライムグリーン背景）。B（ポスター版）は重厚なシルクスクリーン風。スクリューの影がダイナミックに伸び、「SENNUKI」と「POP THE PRESSURE」の英字メッセージを配置。",
+    "imageSource": "canonical-daily: generated 2026-12-20 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/076/main.webp",
+      "normal": "/characters/076/a.webp",
+      "graphic": "/characters/076/b.webp"
+    }
   }
 ]
