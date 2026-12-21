@@ -1965,5 +1965,41 @@
       "normal": "/characters/076/a.webp",
       "graphic": "/characters/076/b.webp"
     }
+  },
+  {
+    "id": 77,
+    "slug": "tone-prong",
+    "nameJa": "オンツノ",
+    "nameEn": "TONE PRONG",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-21",
+    "motif": "工業用・楽器調律用の頑丈なスチール製音叉（440Hz基準）の角と、急斜面に踏ん張る頑固なカモシカ",
+    "concept": "喧騒と罵声が飛び交うストリートで、澄んだ一撃の共鳴音を響かせて場のトゲを抜き、不協和音をフラットに戻す頑固なチューナー。",
+    "emotionTheme": [
+      "共鳴",
+      "静寂の一撃",
+      "毅然",
+      "調律"
+    ],
+    "silhouette": "頭頂から天に向かって垂直に伸びる二股平行スチールの音叉角、角ばった顎髭、がっしりした四角い蹄の台形スタンス。",
+    "asymmetry": "左の角にだけ真鍮製のスライド調律リング（刻み目入りの重り）がボルト締めされており、左耳の先端にだけ角の振動を確かめる小さなV字の欠けがある。右角は装飾のない無垢のスチール。",
+    "personality": "耳ざとく神経質で、濁った怒号や無駄な威嚇が大嫌いな毒舌家。ぶっきらぼうで一言多いが、誰かがヤジに圧殺されそうになっていると無言で割り込んで基準音を叩き鳴らす硬派な義侠心を持つ。",
+    "weakness": "角が共鳴して全身が震えている最中に鼻先をツンと触られると、振動が鼻腔に抜けて大きなくしゃみが連発して止まらなくなる。",
+    "routine": "喧嘩や騒音で荒れる路地裏やアンダーグラウンドのステージ袖を巡回し、角の片側をレンガ壁に「コーン」と打ち当て、響き渡る純音で場の怒号をピタリと鎮めてみせる。",
+    "comicIdeas": [
+      "路地裏で野良猫たちが激しい口論でヒートアップしている。→オンツノが横の鉄柱に角をコーンと鳴らすと、あまりに澄んだ響きに全員が釣られて『…ラ（A音）？』とハモってしまい、毒気が抜けて解散する。",
+      "自慢の角をピカピカに研磨して上機嫌になる。→調子に乗って強めに壁へ角を打ち当てたら、共鳴が凄すぎて並んでいた空き瓶が一斉に鳴り出して大合奏になり、慌てて耳を塞いで赤面する。",
+      "初ライブの新人ギタリストが緊張のあまりチューニングを狂わせて震えている。→ステージ袖からオンツノが無言で角をコツンと鳴らして基準音を送り、音を取り戻したバンドが最高のイントロを鳴らし始める。"
+    ],
+    "plush": "角部分は厚手の硬質フェルトに平鋼ワイヤーを内蔵し、美しい平行二股ラインを維持。左角の真鍮リングはメタリック合皮で再現。お腹をプッシュすると内蔵スピーカーから「ポーーン」と澄んだ440Hzのサイン波音が鳴る仕様。",
+    "globalHook": "TUNING FORK HORN / PURE 440HZ / NOISE CALIBRATOR",
+    "graphicDirection": "チャコールグレー、スチールシルバー、ブラスゴールド、エレクトリックシアン、オフホワイトの5色。A（通常版）は鋭い眼光で四角い蹄を踏ん張り、片角をわずかに傾けた無骨な立ち姿を単色のマスタードイエロー背景に配置。B（ポスター版）は角を壁に当てて発生した同心円状の音波ラインが背後に幾何学的に広がるシルクスクリーン風構図で、「TONE PRONG」「FIND YOUR FREQUENCY」の文字が入る。",
+    "imageSource": "canonical-daily: generated 2026-12-21 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Settings and visual review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/077/main.webp",
+      "normal": "/characters/077/a.webp",
+      "graphic": "/characters/077/b.webp"
+    }
   }
 ]
