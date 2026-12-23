@@ -89,7 +89,8 @@ jobs:
           others = [r for r in runs if r['id'] != int(os.environ['GITHUB_RUN_ID']) and r.get('conclusion') == 'failure']
           failed = [r for r in others if started(r) == today]
           month = [r for r in others if started(r).strftime('%Y-%m') == today.strftime('%Y-%m')]
-          allow = len(failed) < 2
+          # A manual run is an explicit owner action and is not blocked by the daily cap (monthly budget still applies).
+          allow = len(failed) < 2 or os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch'
           print('Failed runs today (JST):', len(failed), 'this month:', len(month), '-> paid attempt allowed:', allow)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write(f'allow={str(allow).lower()}\nfailed_month={len(month)}\n')
@@ -99,7 +100,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
-          python -c "import os,sys; g=bool(os.environ.get('GEMINI_API_KEY','').strip()); o=bool(os.environ.get('OPENAI_API_KEY','').strip()); print('GEMINI_API_KEY configured:', g); print('OPENAI_API_KEY configured:', o, '(images fall back to Gemini when absent)'); sys.exit(0 if g else 1)"
+          python -c "import os,sys; g=bool(os.environ.get('GEMINI_API_KEY','').strip()); o=bool(os.environ.get('OPENAI_API_KEY','').strip()); print('GEMINI_API_KEY configured:', g); print('OPENAI_API_KEY configured:', o); sys.exit(0 if (g or o) else 1)"
       - name: Generate one character and validate actual images
         if: steps.gate.outputs.generate == 'true' && steps.cap.outputs.allow == 'true'
         env:

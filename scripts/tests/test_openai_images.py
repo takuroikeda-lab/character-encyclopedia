@@ -6,7 +6,8 @@ import sys
 import unittest
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from openai_images import OpenAIImages
+from openai_images import OpenAIImages, OpenAIText
+import urllib.error
 
 
 class FakeResponse(io.BytesIO):
@@ -48,6 +49,37 @@ class OpenAIImagesTests(unittest.TestCase):
             client.image('gpt-image-2', 'x', [], '1:1')
             with self.assertRaisesRegex(RuntimeError, 'limit'):
                 client.image('gpt-image-2', 'x', [], '1:1')
+
+
+class OpenAITextTests(unittest.TestCase):
+    def test_structured_request_and_unknown_model_fallback(self):
+        seen = []
+
+        def urlopen(request, timeout=None):
+            body = json.loads(request.data)
+            seen.append(body)
+            if body['model'] == 'missing-model':
+                raise urllib.error.HTTPError(request.full_url, 404, 'nf', {}, io.BytesIO(b'{"error":{"message":"The model does not exist"}}'))
+            return FakeResponse(json.dumps({'choices': [{'message': {'content': '{"accepted": true, "issues": []}'}}]}).encode())
+
+        client = OpenAIText('sk-test', ['missing-model', 'gpt-5.6-luna'])
+        with patch('urllib.request.urlopen', urlopen):
+            result = client.structured([{'type': 'text', 'text': 'review'}, {'type': 'image', 'mime_type': 'image/webp', 'data': 'QUJD'}],
+                                       {'type': 'object', 'properties': {'accepted': {'type': 'boolean'}}})
+        self.assertEqual(result, {'accepted': True, 'issues': []})
+        self.assertEqual([b['model'] for b in seen], ['missing-model', 'gpt-5.6-luna'])
+        content = seen[1]['messages'][0]['content']
+        self.assertEqual(content[1]['image_url']['url'], 'data:image/webp;base64,QUJD')
+        self.assertEqual(seen[1]['response_format']['type'], 'json_schema')
+
+    def test_non_model_error_stops(self):
+        def urlopen(request, timeout=None):
+            raise urllib.error.HTTPError(request.full_url, 429, 'quota', {}, io.BytesIO(b'{"error":"rate limit"}'))
+        client = OpenAIText('sk-test', ['a', 'b'])
+        with patch('urllib.request.urlopen', urlopen):
+            with self.assertRaisesRegex(RuntimeError, '429'):
+                client.structured([{'type': 'text', 'text': 'x'}], {'type': 'object'})
+        self.assertEqual(client.calls, 1)
 
 
 if __name__ == '__main__':

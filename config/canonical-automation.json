@@ -3,6 +3,11 @@
   "imageProvider": "openai",
   "openaiImageModel": "gpt-image-2",
   "openaiQuality": "high",
+  "openaiTextModels": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra",
+    "gpt-4o-mini"
+  ],
   "textModel": "gemini-3.8-flash",
   "imageModel": "gemini-nano-banana-2.1",
   "monthlyBudgetUsd": 25,

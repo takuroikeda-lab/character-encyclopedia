@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 from PIL import Image
 from character_import import apply, audit, next_id
 from generate_gemini import Gemini, REVIEW_SCHEMA, image_part, review_warnings, text, write_json
-from openai_images import OpenAIImages
+from openai_images import OpenAIImages, OpenAIText
 
 STRING_FIELDS = ('slug', 'nameJa', 'nameEn', 'motif', 'concept', 'silhouette', 'asymmetry', 'personality',
                  'weakness', 'routine', 'plush', 'globalHook', 'graphicDirection')
@@ -58,6 +58,20 @@ def to_png(data):
     return out.getvalue()
 
 
+def ask_json(client, openai_text, config, inputs, schema, used, label):
+    try:
+        result = client.structured(config['textModel'], inputs, schema)
+        used.append(f'{label}: {config["textModel"]}')
+        return result
+    except Exception as error:
+        if openai_text is None:
+            raise
+        print(f'Gemini {label} failed; falling back to OpenAI text:', error)
+    result = openai_text.structured(inputs, schema)
+    used.append(f'{label}: OpenAI text')
+    return result
+
+
 def make_image(client, openai, config, prompt, refs, aspect, used):
     if openai is not None:
         try:
@@ -72,7 +86,7 @@ def make_image(client, openai, config, prompt, refs, aspect, used):
     return data
 
 
-def generate(root, out, client, day=None, openai=None, failed_runs=0):
+def generate(root, out, client, day=None, openai=None, failed_runs=0, openai_text=None):
     day = day or datetime.now(ZoneInfo('Asia/Tokyo')).date().isoformat()
     date.fromisoformat(day)
     rows, numbering = audit(root)
@@ -102,7 +116,8 @@ def generate(root, out, client, day=None, openai=None, failed_runs=0):
                    'motif, role, personality and behavior differ from the recent characters below.\n'
                    'Recent characters (must differ):\n' + json.dumps(existing, ensure_ascii=False) +
                    '\nNames and slugs already used (never reuse):\n' + json.dumps(taken, ensure_ascii=False))
-    plan = client.structured(config['textModel'], [text(plan_prompt)], PLAN_SCHEMA)
+    text_used = []
+    plan = ask_json(client, openai_text, config, [text(plan_prompt)], PLAN_SCHEMA, text_used, 'settings')
     if any(not isinstance(plan.get(k), str) or not plan[k].strip() for k in (*STRING_FIELDS, *PLAN_ONLY)):
         raise ValueError('Incomplete character plan')
     if not re.fullmatch(r'[a-z][a-z0-9-]*', plan['slug']):
@@ -164,7 +179,13 @@ def generate(root, out, client, day=None, openai=None, failed_runs=0):
                      'identity (different limbs, colors, asymmetry or props between images), wrong number or name, cropped '
                      'limbs, extra limbs, materially garbled Japanese text, missing panels, or resemblance to a famous existing '
                      'character. Judge actual pixels, not metadata claims. Return accepted boolean and issues.\n' + identity)
-    review = client.structured(config['textModel'], [text(review_prompt), *[image_part(d) for d in encoded]], REVIEW_SCHEMA)
+    try:
+        review = ask_json(client, openai_text, config, [text(review_prompt), *[image_part(d) for d in encoded]], REVIEW_SCHEMA, text_used, 'review')
+    except Exception as error:
+        # Review is advisory; an unavailable reviewer must not stop the daily update.
+        print('Visual review unavailable (not blocking):', error)
+        review = {'accepted': False, 'issues': ['Visual review unavailable: ' + str(error)[:200]]}
+        text_used.append('review: unavailable')
     write_json(out / 'review.json', review)
     # Visual review is advisory (user chose automatic publication); issues are logged and kept in the artifact.
     warnings = review_warnings(review)
@@ -172,7 +193,7 @@ def generate(root, out, client, day=None, openai=None, failed_runs=0):
         print('Visual review warning (not blocking):', issue)
     entry['verified'] = True
     entry['imageSource'] = (f'{MARKER}: generated {day} (Asia/Tokyo) by GitHub Actions. Images: A {used[0]}, B {used[1]}, '
-                            f'sheet {used[2]}. Settings and visual review: {config["textModel"]}. '
+                            f'sheet {used[2]}. Text: {"; ".join(text_used)}. '
                             'Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.')
     write_json(out / 'character.json', entry)
     package = out / f'{ident:03d}-{entry["slug"]}.zip'
@@ -192,7 +213,7 @@ def generate(root, out, client, day=None, openai=None, failed_runs=0):
         apply(sandbox, package)
     write_json(out / 'manifest.json', {'dateTokyo': day, 'id': ident, 'slug': entry['slug'], 'nameJa': entry['nameJa'],
                                        'nameEn': entry['nameEn'], 'textModel': config['textModel'],
-                                       'imageModels': used,
+                                       'imageModels': used, 'textModels': text_used,
                                        'review': 'automated-warning' if warnings else 'automated-pass',
                                        'reviewIssues': warnings, 'package': package.name, 'sha256': hashes,
                                        'role': plan['role'], 'behavior': plan['behavior'],
@@ -207,14 +228,17 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         config = json.loads((args.root / 'config/canonical-automation.json').read_text())
-        openai = None
-        if config.get('imageProvider') == 'openai':
-            if os.environ.get('OPENAI_API_KEY', '').strip():
-                openai = OpenAIImages(os.environ['OPENAI_API_KEY'].strip())
-            else:
-                print('OPENAI_API_KEY not configured; using Gemini images')
+        openai = openai_text = None
+        key = os.environ.get('OPENAI_API_KEY', '').strip()
+        if key:
+            if config.get('imageProvider') == 'openai':
+                openai = OpenAIImages(key)
+            if config.get('openaiTextModels'):
+                openai_text = OpenAIText(key, config['openaiTextModels'])
+        else:
+            print('OPENAI_API_KEY not configured; using Gemini only')
         failed = int(os.environ.get('CANONICAL_FAILED_THIS_MONTH', '0') or 0)
-        package = generate(args.root, args.out, Gemini(os.environ.get('GEMINI_API_KEY')), openai=openai, failed_runs=failed)
+        package = generate(args.root, args.out, Gemini(os.environ.get('GEMINI_API_KEY')), openai=openai, failed_runs=failed, openai_text=openai_text)
         print('Already registered today; no API generation needed' if package is None else 'Validated package: ' + str(package))
     except Exception as error:
         print(str(error), file=sys.stderr)

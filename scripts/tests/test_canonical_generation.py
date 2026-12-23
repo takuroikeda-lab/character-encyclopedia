@@ -61,6 +61,29 @@ class FakeOpenAI:
         assert data[:8] == b'\x89PNG\r\n\x1a\n'
 
 
+class PaymentRequiredGemini(FakeGemini):
+    def structured(self, model, inputs, schema):
+        self.calls += 1
+        raise RuntimeError('Gemini API HTTP 402; check API key, billing, model access and quota')
+
+    def image(self, model, inputs, aspect):
+        self.calls += 1
+        raise RuntimeError('Gemini API HTTP 402')
+
+
+class FakeOpenAIText:
+    def __init__(self, fail_review=False):
+        self.calls = 0
+        self.fail_review = fail_review
+        self.inner = FakeGemini()
+
+    def structured(self, inputs, schema):
+        self.calls += 1
+        if self.fail_review and 'accepted' in schema['properties']:
+            raise RuntimeError('reviewer down')
+        return self.inner.structured('openai', inputs, schema)
+
+
 class CanonicalGenerationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -177,6 +200,32 @@ class CanonicalGenerationTests(unittest.TestCase):
             generate(self.root, self.out, client, '2027-01-05', failed_runs=41)
         self.assertEqual(client.calls, 0)
         generate(self.root, self.out, client, '2027-01-05', failed_runs=40)
+
+    def test_gemini_402_falls_back_to_openai_text_and_images(self):
+        gemini, openai, text_client = PaymentRequiredGemini(), FakeOpenAI(), FakeOpenAIText()
+        with patch('sys.stdout', io.StringIO()) as output:
+            package = generate(self.root, self.out, gemini, '2027-01-05', openai=openai, openai_text=text_client)
+        self.assertIn('falling back to OpenAI text', output.getvalue())
+        self.assertEqual(text_client.calls, 2)
+        self.assertEqual(len(openai.calls), 3)
+        manifest = json.loads((self.out / 'manifest.json').read_text())
+        self.assertEqual(manifest['textModels'], ['settings: OpenAI text', 'review: OpenAI text'])
+        entry = json.loads((self.out / 'character.json').read_text())
+        self.assertIn('settings: OpenAI text', entry['imageSource'])
+        apply(self.root, package)
+
+    def test_gemini_402_without_openai_text_fails_cleanly(self):
+        with self.assertRaisesRegex(RuntimeError, '402'):
+            generate(self.root, self.out, PaymentRequiredGemini(), '2027-01-05', openai=FakeOpenAI())
+
+    def test_unavailable_review_does_not_block(self):
+        with patch('sys.stdout', io.StringIO()) as output:
+            package = generate(self.root, self.out, PaymentRequiredGemini(), '2027-01-05', openai=FakeOpenAI(),
+                               openai_text=FakeOpenAIText(fail_review=True))
+        self.assertTrue(package.exists())
+        self.assertIn('Visual review unavailable', output.getvalue())
+        manifest = json.loads((self.out / 'manifest.json').read_text())
+        self.assertEqual(manifest['review'], 'automated-warning')
 
     def test_existing_output_preserved(self):
         self.out.mkdir(parents=True)
