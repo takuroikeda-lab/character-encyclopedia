@@ -2001,5 +2001,41 @@
       "normal": "/characters/077/a.webp",
       "graphic": "/characters/077/b.webp"
     }
+  },
+  {
+    "id": 78,
+    "slug": "mizuwatari",
+    "nameJa": "ミズワタリ",
+    "nameEn": "PUDDLE HERETIC",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-25",
+    "motif": "透明な雨合羽をまとった、雨上がり専門の小さなカエル。背中に水たまりの形をした黄色いフードを背負い、左足だけに大きな長靴を履いている。",
+    "concept": "みんなが避ける水たまりを、街の小さな遊び場と近道に変える反骨的な案内役。濡れることを嫌う決まりに逆らいながら、誰かが足を取られないよう密かに道を整える。",
+    "emotionTheme": [
+      "反抗心",
+      "遊び心",
+      "気づかい",
+      "雨上がり"
+    ],
+    "silhouette": "低く丸いカエルの胴体に、頭上へ大きく広がる透明フード。右足は裸足、左足だけが黄色い大長靴で、片側に重心が寄った跳ねるシルエット。腕は2本、脚は2本、目は2つ。",
+    "asymmetry": "画面左側の脚だけに大きな黄色い長靴を履き、画面右側の頬から透明なフード留めひもを一本垂らす。左長靴と右のひもは、A・B・図鑑シートで同じ形と位置に固定する。",
+    "personality": "陽気で口が悪く、乾いた正論や立入禁止の札を見るとわざと水しぶきを飛ばす天邪鬼。誰かが転びそうになると急に真面目になるが、助けたことを褒められるのは苦手。",
+    "weakness": "晴天が続くと元気がなくなり、乾いた地面では跳ね方を忘れる。大きな水たまりを見つけると、危険確認より先に飛び込んでしまう。",
+    "routine": "雨上がりの歩道を巡回し、水たまりの深さを左の長靴で測る。危ない場所には白い小石を並べ、渡れそうな場所では自ら先に飛び込み、泥水を跳ねさせて安全な足場を知らせる。",
+    "comicIdeas": [
+      "通学路の大きな水たまりに立入禁止の札が立つ。→ミズワタリが札を裏返し「長靴なら営業中」と書き直す。",
+      "誰かが浅い水たまりを怖がって遠回りする。→ミズワタリが先に跳び込み、跳ねた水しぶきで渡れる石の位置を示す。",
+      "晴天が続いてミズワタリが干からびそうになる。→仲間たちが水をかけるが、本人は「雨じゃない」と文句を言いながら満面の笑顔になる。"
+    ],
+    "plush": "透明感のある半透明フードを着脱できる、丸いカエルのぬいぐるみ。左足には取り外し可能な大きな黄色い長靴を付け、フードを押すと小さな水しぶき音が鳴る。",
+    "globalHook": "RAIN / DEFIANCE / PLAY / CARE",
+    "graphicDirection": "使用色は黒、鮮やかな黄、雨雲の青灰、葉の緑、白の5色。Aは単色の淡い青灰背景に、全身のミズワタリを正面寄りの跳躍ポーズで描く。透明フードは白い輪郭と青灰のベタ面で表現し、左足の大きな黄色い長靴と右頬から垂れるフードひもを明確に見せる。Bは同じ腕2本・脚2本・目2つ・配色・小物・左右非対称を保ったスクリーンプリント風ポスターにし、背景は葉の緑、キャラ名と短い英語メッセージ「JUMP THE RULES.」だけを配置する。太く均一な黒線、ベタ塗り、くっきりした一段影で統一する。",
+    "imageSource": "canonical-daily: generated 2026-12-25 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Text: settings: OpenAI text; review: OpenAI text. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/078/main.webp",
+      "normal": "/characters/078/a.webp",
+      "graphic": "/characters/078/b.webp"
+    }
   }
 ]
