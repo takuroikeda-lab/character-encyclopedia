@@ -2109,5 +2109,41 @@
       "normal": "/characters/080/a.webp",
       "graphic": "/characters/080/b.webp"
     }
+  },
+  {
+    "id": 81,
+    "slug": "agesoko",
+    "nameJa": "アゲソコ",
+    "nameEn": "AGESOKO",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-28",
+    "motif": "車両・重機整備用の武骨な油圧式ボトルジャッキと、どっしり構える不屈のセイウチ",
+    "concept": "押しつぶされそうな現場や誰かの沈んだ心の下に滑り込み、テコの力で世界を底上げする重量級レスキュー",
+    "emotionTheme": [
+      "底力",
+      "不屈",
+      "重圧",
+      "解放"
+    ],
+    "silhouette": "重心が極限まで低い円筒・洋梨型。丸く頑丈な頭部から左右に突き出る太いクロムピストンの牙と、右脇から斜め上に突き出るロングレバーが作る無骨なシルエット。",
+    "asymmetry": "右脇腹にのみ上下に漕ぐための「鮮やかなセーフティオレンジ色の操作レバー（ロングハンドル）」が突き出ており、左脇腹には真鍮製の小さな「丸型減圧バルブ」が1つだけ付いている。",
+    "personality": "寡黙で不愛想、常に重いため息をついているが、重圧がかかるほど奥歯を噛み締めて目がギラつくド根性肌。他人の感謝や賞賛は大の苦手で、持ち上げ終わると無言で去っていく。",
+    "weakness": "左脇の減圧バルブを反時計回りにクイッと捻られると「プシューッ」と一気に脱力し、平べったいクッションのように床に潰れて10分間起き上がれなくなる。",
+    "routine": "路地裏やDIYスケートパークを巡回し、歪んで沈んだ鉄板や倒れかけたベンチの隙間に滑り込んでは、右レバーを「ギッ、ギッ」と押し下げてミリ単位で水平を持ち上げて直す。",
+    "comicIdeas": [
+      "スケートボードの鉄製レールが崩れて仲間が下敷きになりかける。→アゲソコが隙間に滑り込み、レバーをひと漕ぎして軽々と受け止め、退屈そうに鼻を鳴らす。",
+      "落ち込んで背中を丸め、地面にめり込みそうな少年を見つける。→少年の尻の下にそっとヒレを滑り込ませて座高を20センチ底上げし、遠くの夕焼けを無理やり見せる。",
+      "修理中の廃バスを両牙と背中で持ち上げて耐え忍んでいる。→鼻の頭に蚊が止まるが、加圧保持中で両手が離せず、顔のヒゲだけを必死にブルブル震わせて追い払おうとする。"
+    ],
+    "plush": "底面にたっぷりの重量ペレットを封入し、机の上にずっしり鎮座する円筒形ぬいぐるみ。右脇のオレンジレバーは内部ワイヤー入りで上下にペコペコと動かせるギミック付き。",
+    "globalHook": "HYDRAULIC LIFT / GRUMPY HEAVYWEIGHT / LOW-CLEARANCE RESCUE",
+    "graphicDirection": "ボトルジャッキレッド、キャストアイアンブラック、セーフティオレンジ、オイルイエロー、オイスターホワイトの5色で構成。Aは無地ペールミント背景に、太い黒線と1段のセル影で描かれたアゲソコが右レバーに手をかけて踏ん張る全身図。Bは下からのアオリ構図で巨躯を押し出すスクリーンプリント風ポスターで、「AGESOKO」のロゴと「LIFT THE CRUSHING WEIGHT.」の英字が入る。",
+    "imageSource": "canonical-daily: generated 2026-12-28 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Text: settings: gemini-3.8-flash; review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/081/main.webp",
+      "normal": "/characters/081/a.webp",
+      "graphic": "/characters/081/b.webp"
+    }
   }
 ]
