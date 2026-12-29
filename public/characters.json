@@ -2145,5 +2145,41 @@
       "normal": "/characters/081/a.webp",
       "graphic": "/characters/081/b.webp"
     }
+  },
+  {
+    "id": 82,
+    "slug": "solder-anteater",
+    "nameJa": "スイトリ",
+    "nameEn": "SOLDER ANTEATER",
+    "status": "MAYBE",
+    "verified": true,
+    "provenance": "original-2026-12-29",
+    "motif": "電子工作用の手動式アルミ製ハンダ吸取りポンプ（スプリング式吸引ノズル）の鼻を持つ、電子回路街のコアリクイ",
+    "concept": "熱で焦げついた失敗のカタマリをスポンと吸い取り、誰かの途切れた配線をもう一度つなぎ直すリペアの反骨者",
+    "emotionTheme": [
+      "煙のにおい",
+      "やり直し",
+      "回路の再起動",
+      "不器用な救済"
+    ],
+    "silhouette": "太い円筒ノズルの長い鼻先と、T字に広げた威嚇ポーズの前足、直立して踏ん張る太いシリンダー状の尻尾",
+    "asymmetry": "左腕だけに耐熱レスキューオレンジの作業用ラバーグローブを装着し、右腕は無骨なチャコールグレーの素手",
+    "personality": "せっかちで口が悪く、フラックスの煙にむせて常に不機嫌そうに鼻を鳴らす毒舌家。だが初心者がハンダを盛りすぎてパニックになっていると無言で割り込んで吸い取る、熱い下町職人気質。",
+    "weakness": "吸引ノズルの先端に冷たいミントキャンディを詰められると、スプリングが急に緩んでフニャフニャに脱力してしまう。",
+    "routine": "高架下の電子工作ガレージやシンセサイザーの修理場を巡回し、基板上でショート寸前に盛り上がった過剰なハンダの山を見つけると、ノズルを押し当てて「バシュッ！」と吸い取って風通しを良くする。",
+    "comicIdeas": [
+      "新人がハンダを盛りすぎて基板から黒煙が上がる。→スイトリが猛ダッシュで割り込み『バシュッ！』と余分を吸い取った後、『次は温度を下げろバカ』と吐き捨てて去っていく。",
+      "路地裏の老人が壊れた古いラジオを捨てようとため息をつく。→隙を見て背後から飛びつき基板のショートを一瞬で吸い取った結果、爆音のパンクロックが鳴り響いて二人で飛び上がる。",
+      "カフェのカウンターでストローと間違えられてジュースのグラスに鼻を突っ込まれる。→反射的にトリガーを押して全量を『ズモモッ！』と吸引してしまい、お腹がタプタプになって威嚇ポーズのまま動けなくなる。"
+    ],
+    "plush": "ノズル鼻は固めのフェルト芯で筒状をキープ。左手の光沢ラバー風生地と右手のマットな起毛生地の触感の対比。お腹をぎゅっと押すと「プシュッ」と勢いよく空気音が鳴るギミック内蔵。",
+    "globalHook": "SMOKE & SOLDER / DESOLDERING ANTEATER / CIRCUIT REPAIR",
+    "graphicDirection": "配色はインダストリアルシルバー、レスキューオレンジ、基板のダークシアン、マットチャコールの4色。A（通常版）は前足をT字に広げて威嚇しながらも片目で精密基板を鋭く見据える全身立ち姿。B（ポスター版）は濃紺背景に「CLEAR THE SHORT」のタイポグラフィと、火花を吸い込むグラフィカルな横顔の切り絵風プリント。",
+    "imageSource": "canonical-daily: generated 2026-12-29 (Asia/Tokyo) by GitHub Actions. Images: A gpt-image-2 (high), B gpt-image-2 (high), sheet gpt-image-2 (high). Text: settings: gemini-3.8-flash; review: gemini-3.8-flash. Main sheet built from the generated A and B. Automated visual review recorded in the run artifact.",
+    "images": {
+      "main": "/characters/082/main.webp",
+      "normal": "/characters/082/a.webp",
+      "graphic": "/characters/082/b.webp"
+    }
   }
 ]
