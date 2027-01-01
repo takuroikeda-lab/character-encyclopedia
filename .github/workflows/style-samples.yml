@@ -1,0 +1,30 @@
+name: Style samples
+on:
+  workflow_dispatch:
+    inputs:
+      character_id:
+        description: 'Registered canonical character ID to redraw (3 styles, gpt-image-2 high, about 0.5 USD)'
+        default: '85'
+permissions:
+  contents: read
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements-import.txt
+      - name: Generate style samples (no publication)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python scripts/style_samples.py --id "${{ github.event.inputs.character_id }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: style-samples-${{ github.run_id }}
+          path: output/style-samples/
+          if-no-files-found: ignore
+          retention-days: 30
