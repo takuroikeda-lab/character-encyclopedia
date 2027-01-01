@@ -101,7 +101,7 @@ class CanonicalGenerationTests(unittest.TestCase):
         expected = next_id(rows, numbering)
         before = self.snapshot()
         client = FakeGemini()
-        package = generate(self.root, self.out, client, '2027-01-05')
+        package = generate(self.root, self.out, client, '2099-01-05')
         self.assertEqual(client.calls, 5)
         self.assertEqual(before, self.snapshot())
         apply(self.root, package)
@@ -112,7 +112,7 @@ class CanonicalGenerationTests(unittest.TestCase):
         self.assertEqual(list(new), list(KEY_ORDER))
         self.assertEqual(set(new), set(rows[-1]))
         self.assertTrue(new['verified'])
-        self.assertEqual(new['provenance'], 'original-2027-01-05')
+        self.assertEqual(new['provenance'], 'original-2099-01-05')
         self.assertTrue(new['imageSource'].startswith(MARKER))
         self.assertEqual(new['images']['normal'], f'/characters/{expected:03d}/a.webp')
         self.assertEqual(numbering['reservedUnassignedIds'], list(range(19, 29)))
@@ -122,7 +122,7 @@ class CanonicalGenerationTests(unittest.TestCase):
                 self.assertEqual(data, (self.root / path).read_bytes())
 
     def test_model_cannot_set_id_status_or_paths(self):
-        package = generate(self.root, self.out, FakeGemini(), '2027-01-05')
+        package = generate(self.root, self.out, FakeGemini(), '2099-01-05')
         entry = json.loads((self.out / 'character.json').read_text())
         self.assertNotEqual(entry['id'], 1)
         self.assertEqual(entry['status'], 'MAYBE')
@@ -144,7 +144,7 @@ class CanonicalGenerationTests(unittest.TestCase):
             ident = dict(slug='fresh-slug', nameJa='新規', nameEn='FRESH')
             ident[key] = rows[5][key]
             with self.assertRaisesRegex(ValueError, 'Duplicate'):
-                generate(self.root, self.root / ('out-' + key), FakeGemini(**ident), '2027-01-05')
+                generate(self.root, self.root / ('out-' + key), FakeGemini(**ident), '2099-01-05')
 
     def test_budget_cap_blocks_before_api(self):
         config = self.root / 'config/canonical-automation.json'
@@ -153,12 +153,12 @@ class CanonicalGenerationTests(unittest.TestCase):
         config.write_text(json.dumps(data))
         client = FakeGemini()
         with self.assertRaisesRegex(ValueError, 'budget'):
-            generate(self.root, self.out, client, '2027-01-05')
+            generate(self.root, self.out, client, '2099-01-05')
         self.assertEqual(client.calls, 0)
 
     def test_review_warning_does_not_block(self):
         with patch('sys.stdout', io.StringIO()) as output:
-            package = generate(self.root, self.out, FakeGemini(False), '2027-01-05')
+            package = generate(self.root, self.out, FakeGemini(False), '2099-01-05')
         self.assertTrue(package.exists())
         self.assertIn('limb mismatch', output.getvalue())
         manifest = json.loads((self.out / 'manifest.json').read_text())
@@ -173,7 +173,7 @@ class CanonicalGenerationTests(unittest.TestCase):
     def test_openai_images_with_gemini_text(self):
         gemini, openai = FakeGemini(), FakeOpenAI()
         with patch('sys.stdout', io.StringIO()):
-            package = generate(self.root, self.out, gemini, '2027-01-05', openai=openai)
+            package = generate(self.root, self.out, gemini, '2099-01-05', openai=openai)
         self.assertEqual(gemini.calls, 2)  # plan + review only
         self.assertEqual([c[1] for c in openai.calls], ['4:5', '4:5', '16:9'])
         self.assertEqual([c[3] for c in openai.calls], [0, 1, 3])
@@ -187,7 +187,7 @@ class CanonicalGenerationTests(unittest.TestCase):
     def test_openai_failure_falls_back_to_gemini_per_image(self):
         gemini, openai = FakeGemini(), FakeOpenAI(fail_on=(2,))
         with patch('sys.stdout', io.StringIO()) as output:
-            generate(self.root, self.out, gemini, '2027-01-05', openai=openai)
+            generate(self.root, self.out, gemini, '2099-01-05', openai=openai)
         self.assertIn('falling back to Gemini', output.getvalue())
         self.assertEqual(gemini.calls, 3)
         manifest = json.loads((self.out / 'manifest.json').read_text())
@@ -197,14 +197,14 @@ class CanonicalGenerationTests(unittest.TestCase):
         client = FakeGemini()
         # 25 USD / 0.6 USD: 41 attempts fit, so 41 failed runs leave no room for another paid attempt.
         with self.assertRaisesRegex(ValueError, 'budget'):
-            generate(self.root, self.out, client, '2027-01-05', failed_runs=41)
+            generate(self.root, self.out, client, '2099-01-05', failed_runs=41)
         self.assertEqual(client.calls, 0)
-        generate(self.root, self.out, client, '2027-01-05', failed_runs=40)
+        generate(self.root, self.out, client, '2099-01-05', failed_runs=40)
 
     def test_gemini_402_falls_back_to_openai_text_and_images(self):
         gemini, openai, text_client = PaymentRequiredGemini(), FakeOpenAI(), FakeOpenAIText()
         with patch('sys.stdout', io.StringIO()) as output:
-            package = generate(self.root, self.out, gemini, '2027-01-05', openai=openai, openai_text=text_client)
+            package = generate(self.root, self.out, gemini, '2099-01-05', openai=openai, openai_text=text_client)
         self.assertIn('falling back to OpenAI text', output.getvalue())
         self.assertEqual(text_client.calls, 2)
         self.assertEqual(len(openai.calls), 3)
@@ -216,11 +216,11 @@ class CanonicalGenerationTests(unittest.TestCase):
 
     def test_gemini_402_without_openai_text_fails_cleanly(self):
         with self.assertRaisesRegex(RuntimeError, '402'):
-            generate(self.root, self.out, PaymentRequiredGemini(), '2027-01-05', openai=FakeOpenAI())
+            generate(self.root, self.out, PaymentRequiredGemini(), '2099-01-05', openai=FakeOpenAI())
 
     def test_unavailable_review_does_not_block(self):
         with patch('sys.stdout', io.StringIO()) as output:
-            package = generate(self.root, self.out, PaymentRequiredGemini(), '2027-01-05', openai=FakeOpenAI(),
+            package = generate(self.root, self.out, PaymentRequiredGemini(), '2099-01-05', openai=FakeOpenAI(),
                                openai_text=FakeOpenAIText(fail_review=True))
         self.assertTrue(package.exists())
         self.assertIn('Visual review unavailable', output.getvalue())
@@ -230,7 +230,7 @@ class CanonicalGenerationTests(unittest.TestCase):
     def test_existing_output_preserved(self):
         self.out.mkdir(parents=True)
         with self.assertRaisesRegex(ValueError, 'already exists'):
-            generate(self.root, self.out, FakeGemini(), '2027-01-05')
+            generate(self.root, self.out, FakeGemini(), '2099-01-05')
 
 
 if __name__ == '__main__':
